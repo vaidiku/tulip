@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stop Leaving Money on the Table | Tulip Financial Planning</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0a3d2c;
+            --primary-light: #146b4a;
+            --primary-dark: #051f18;
+            --accent: #c9a05f;
+            --accent-light: #ddb976;
+            --accent-dark: #b08a4a;
+            --text-dark: #0f1419;
+            --text-medium: #3a4149;
+            --text-light: #6b7280;
+            --bg-cream: #fdfbf7;
+            --bg-white: #ffffff;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+            --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.16);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-dark);
+            background: var(--bg-cream);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* Hero Section with Enhanced Visuals */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: 
+                linear-gradient(135deg, rgba(10, 61, 44, 0.97) 0%, rgba(20, 107, 74, 0.95) 100%),
+                url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(201, 160, 95, 0.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(201, 160, 95, 0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(201, 160, 95, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 15s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-30px, 30px) scale(1.1); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 120px 0 80px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(201, 160, 95, 0.15);
+            backdrop-filter: blur(10px);
+            color: var(--accent-light);
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 32px;
+            border: 1px solid rgba(201, 160, 95, 0.25);
+            animation: fadeInDown 0.8s ease-out;
+            text-transform: uppercase;
+        }
+
+        .hero-badge i {
+            font-size: 16px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(42px, 6vw, 84px);
+            font-weight: 800;
+            color: var(--bg-white);
+            line-height: 1.08;
+            margin-bottom: 28px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-subtext {
+            font-size: clamp(19px, 2.2vw, 26px);
+            color: rgba(255, 255, 255, 0.88);
+            margin-bottom: 48px;
+            max-width: 750px;
+            line-height: 1.5;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+            font-weight: 400;
+        }
+
+        .video-container {
+            margin-top: 56px;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+            max-width: 900px;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(201, 160, 95, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .video-wrapper:hover {
+            transform: translateY(-4px);
+            box-shadow: 
+                0 24px 72px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(201, 160, 95, 0.3);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            gap: 16px;
+        }
+
+        .video-placeholder i {
+            font-size: 64px;
+            opacity: 0.3;
+        }
+
+        .video-placeholder span {
+            font-size: 18px;
+            opacity: 0.7;
+        }
+
+        /* Decorative Elements */
+        .decorative-line {
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent) 0%, transparent 100%);
+            margin-bottom: 24px;
+        }
+
+        /* Enhanced Section Styling */
+        .section {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 72px;
+        }
+
+        .section-label {
+            display: inline-block;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 4.5vw, 62px);
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 24px;
+            line-height: 1.15;
+            letter-spacing: -0.01em;
+        }
+
+        .section-subtitle {
+            font-size: 20px;
+            color: var(--text-medium);
+            line-height: 1.7;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        /* Pain Points Section with Icons */
+        .pain-points {
+            background: 
+                linear-gradient(180deg, var(--bg-white) 0%, var(--bg-cream) 100%);
+        }
+
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 64px;
+        }
+
+        .pain-card {
+            padding: 48px 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-md);
+        }
+
+        .pain-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .pain-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
+        }
+
+        .pain-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(201, 160, 95, 0.08) 0%, transparent 70%);
+            transition: transform 0.6s ease;
+        }
+
+        .pain-card:hover::after {
+            transform: translate(-25%, 25%);
+        }
+
+        .pain-icon {
+            width: 72px;
+            height: 72px;
+            background: rgba(201, 160, 95, 0.15);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .pain-icon i {
+            font-size: 32px;
+            color: var(--accent-light);
+        }
+
+        .pain-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            color: var(--bg-white);
+            margin-bottom: 16px;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .pain-card p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 17px;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Solution Section with Visual Enhancements */
+        .solution {
+            background: 
+                var(--bg-cream),
+                url('data:image/svg+xml,<svg width="60" height="60" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="30" r="2" fill="rgba(201, 160, 95, 0.08)"/></svg>');
+        }
+
+        .solution-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            margin-top: 64px;
+        }
+
+        .solution-list {
+            list-style: none;
+        }
+
+        .solution-item {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInLeft 0.6s ease-out forwards;
+            padding: 32px;
+            background: var(--bg-white);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        .solution-item:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateX(8px);
+        }
+
+        .solution-item:nth-child(1) { animation-delay: 0.1s; }
+        .solution-item:nth-child(2) { animation-delay: 0.2s; }
+        .solution-item:nth-child(3) { animation-delay: 0.3s; }
+        .solution-item:nth-child(4) { animation-delay: 0.4s; }
+
+        .solution-icon {
+            flex-shrink: 0;
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 28px;
+            box-shadow: 0 8px 16px rgba(201, 160, 95, 0.25);
+        }
+
+        .solution-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .solution-text p {
+            color: var(--text-medium);
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .solution-highlight {
+            background: 
+                linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%),
+                url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="rgba(201, 160, 95, 0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23dots)"/></svg>');
+            padding: 56px;
+            border-radius: 20px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .solution-highlight::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(201, 160, 95, 0.1) 0%, transparent 70%);
+        }
+
+        .solution-highlight > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .solution-highlight h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 28px;
+            color: var(--accent-light);
+            font-weight: 700;
+        }
+
+        .solution-highlight p {
+            font-size: 19px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.92);
+            margin-bottom: 20px;
+        }
+
+        .stat-highlight {
+            display: inline-block;
+            background: rgba(201, 160, 95, 0.2);
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-weight: 700;
+            color: var(--accent-light);
+            border: 1px solid rgba(201, 160, 95, 0.3);
+        }
+
+        /* CTA Section with Calendly */
+        .cta-section {
+            background: 
+                linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%),
+                url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid2" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(201, 160, 95, 0.06)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid2)"/></svg>');
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 1000px;
+            height: 1000px;
+            background: radial-gradient(circle, rgba(201, 160, 95, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(40px, 5vw, 64px);
+            color: var(--bg-white);
+            margin-bottom: 24px;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            line-height: 1.1;
+        }
+
+        .cta-section p {
+            font-size: 22px;
+            color: rgba(255, 255, 255, 0.88);
+            margin-bottom: 48px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .calendly-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--bg-white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 
+                0 24px 64px rgba(0, 0, 0, 0.3),
+                0 0 0 1px rgba(201, 160, 95, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .calendly-inline-widget {
+            min-width: 320px;
+            height: 700px;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .solution-content {
+                grid-template-columns: 1fr;
+                gap: 56px;
+            }
+
+            .section {
+                padding: 80px 0;
+            }
+
+            .cta-section {
+                padding: 80px 0;
+            }
+
+            .container {
+                padding: 0 24px;
+            }
+
+            .solution-item {
+                padding: 24px;
+            }
+
+            .solution-highlight {
+                padding: 40px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .pain-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content {
+                padding: 80px 0 60px;
+            }
+
+            .pain-card,
+            .solution-item {
+                padding: 32px 24px;
+            }
+
+            .section-header {
+                margin-bottom: 48px;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        .loading {
+            animation: pulse 2s ease-in-out infinite;
+        }
+    </style>
+    
+    <!-- Calendly Widget Script -->
+    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-badge">
+                    <i class="fas fa-trophy"></i>
+                    For Business Owners Making $250K+
+                </span>
+                <h1>You're Growing Revenue But Where Is the Money Going?</h1>
+                <p class="hero-subtext">Stop guessing with your finances and taxes. Get a strategic partner who brings everything together under one coordinated plan.</p>
+                
+                <div class="video-container">
+                    <div class="video-wrapper">
+                        <div class="video-placeholder">
+                            <i class="fas fa-play-circle"></i>
+                            <span>Your VSL Video Embed Goes Here</span>
+                        </div>
+                        <!-- Replace the placeholder above with your actual video embed code -->
+                        <!-- Example: <iframe src="YOUR_VIDEO_URL" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pain Points Section -->
+    <section class="section pain-points">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">The Challenge</span>
+                <h2 class="section-title">The Problem Most Business Owners Face</h2>
+                <p class="section-subtitle">You have multiple advisors, but no one is managing the full picture.</p>
+            </div>
+            
+            <div class="pain-grid">
+                <div class="pain-card">
+                    <div class="pain-icon">
+                        <i class="fas fa-receipt"></i>
+                    </div>
+                    <h3>Paying Too Much in Taxes</h3>
+                    <p>Your CPA files taxes once a year, but proactive tax planning throughout the year could save you six figures.</p>
+                </div>
+                
+                <div class="pain-card">
+                    <div class="pain-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Cash Flow Confusion</h3>
+                    <p>Revenue is up, but you're not sure where your money is going or how much you can safely take home.</p>
+                </div>
+                
+                <div class="pain-card">
+                    <div class="pain-icon">
+                        <i class="fas fa-users-slash"></i>
+                    </div>
+                    <h3>Disconnected Advisors</h3>
+                    <p>Tax preparer, investment advisor, insurance agent, and attorney rarely talk to each other. Things fall through the cracks.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="section solution">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">The Solution</span>
+                <h2 class="section-title">One Coordinated Strategy. Built Around You.</h2>
+                <p class="section-subtitle">Most business owners have a tax preparer, investment advisor, insurance agent, and attorney but rarely is someone managing the full picture. We bring everything together under one coordinated plan so you can make confident decisions, reduce taxes, and focus on what matters most.</p>
+            </div>
+            
+            <div class="solution-content">
+                <ul class="solution-list">
+                    <li class="solution-item">
+                        <div class="solution-icon">1</div>
+                        <div class="solution-text">
+                            <h3>Proactive Tax Strategy</h3>
+                            <p>Year-round planning, structure optimization, and coordination with your CPA. Save over six figures through proactive planning.</p>
+                        </div>
+                    </li>
+                    
+                    <li class="solution-item">
+                        <div class="solution-icon">2</div>
+                        <div class="solution-text">
+                            <h3>Personal Cash Flow Modeling</h3>
+                            <p>Make confident business and personal decisions with integrated financial modeling. Know exactly how much you can take home.</p>
+                        </div>
+                    </li>
+                    
+                    <li class="solution-item">
+                        <div class="solution-icon">3</div>
+                        <div class="solution-text">
+                            <h3>Investment & Wealth Building</h3>
+                            <p>Grow with clarity and discipline through custom strategies built around your goals, not generic portfolios.</p>
+                        </div>
+                    </li>
+                    
+                    <li class="solution-item">
+                        <div class="solution-icon">4</div>
+                        <div class="solution-text">
+                            <h3>Full Coordination</h3>
+                            <p>We work with your CPA, attorney, insurance agent, and banker to ensure nothing falls through the cracks.</p>
+                        </div>
+                    </li>
+                </ul>
+                
+                <div class="solution-highlight">
+                    <h3>The Tulip Difference</h3>
+                    <p>We act as your Personal CFO, helping 6- and 7-figure entrepreneurs save <span class="stat-highlight">$100K+ in taxes</span>, reclaim <span class="stat-highlight">100+ hours</span>, and turn strategy into execution.</p>
+                    <p>Our concierge model integrates tax planning, cash flow, investments, insurance, and legal, coordinating with all your advisors so you can focus on growing your business.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section with Calendly -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Take Control of Your Financial Future?</h2>
+                <p>Book a free discovery call to see if Tulip Financial Planning is the right fit for you.</p>
+            </div>
+            
+            <!-- Calendly Embedded Widget -->
+            <div class="calendly-container">
+                <div style="min-width:320px;height:700px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+                    <i class="fas fa-calendar-alt" style="font-size:64px;color:#c9a05f;opacity:0.4;"></i>
+                    <span style="font-size:18px;color:#6b7280;">Calendly Booking Embed Goes Here</span>
+                    <span style="font-size:14px;color:#9ca3af;text-align:center;max-width:400px;">Replace this placeholder with Stephen's Calendly embed code:<br>https://calendly.com/stephen-tulipfp/30min</span>
+                </div>
+                <!-- 
+                To activate the Calendly widget, uncomment the code below and remove the placeholder above:
+                
+                <div class="calendly-inline-widget" 
+                     data-url="https://calendly.com/stephen-tulipfp/30min?hide_gdpr_banner=1&primary_color=c9a05f"
+                     style="min-width:320px;height:700px;">
+                </div>
+                -->
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
